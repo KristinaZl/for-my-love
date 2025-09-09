@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktivna osećanja</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #ffd6e0;
+      /* svetlo roza pozadina */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      max-width: 600px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #800040;
+    }
+
+    button {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 2.5rem;
+      /* veći smajli */
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      transform: scale(1.3) rotate(-5deg);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .happy-btn {
+      background-color: #ffeb3b;
+    }
+
+    .sad-btn {
+      background-color: #90caf9;
+    }
+
+    .yes-btn,
+    .no-btn,
+    .back-btn {
+      background-color: #ff6f91;
+      color: white;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin-top: 10px;
+    }
+
+    .heart {
+      font-size: 5rem;
+      margin-top: 20px;
+      animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.3);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    button.happy-btn,
+    button.sad-btn {
+      animation: float 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Početna stranica -->
+  <div id="q1" class="page active">
+    <h1>Kako se osećaš?</h1>
+    <button class="happy-btn" onclick="q1Happy()">😄</button>
+    <button class="sad-btn" onclick="q1Sad()">😢</button>
+  </div>
+
+  <!-- Ako na prvo pitanje klikne srećan -->
+  <div id="q2" class="page">
+    <h1>Nemoj da me lažeš! Kako se osećaš?</h1>
+    <button class="happy-btn" onclick="q2Happy()">😄</button>
+    <button class="sad-btn" onclick="q2Sad()">😢</button>
+  </div>
+
+  <!-- Ako na drugo pitanje klikne srećan -->
+  <div id="q3" class="page">
+    <h1>Da li si siguran?</h1>
+    <button class="yes-btn" onclick="q3Yes()">Da</button>
+    <button class="no-btn" onclick="q3No()">Ne</button>
+  </div>
+
+  <!-- Stranica za tužni smajli sa prethodnim srećnim -->
+  <div id="sadAfterHappy" class="page">
+    <h1>Znala sam! Hajde da popričamo o tome ljubavi. Tu sam za tebe.</h1>
+    <div class="heart">❤️</div>
+    <button class="back-btn" onclick="restart()">Vrati se na početak</button>
+  </div>
+
+  <!-- Ako na treće pitanje klikne Da -->
+  <div id="happyYes" class="page">
+    <h1>Drago mi je srećo!</h1>
+    <button class="back-btn" onclick="restart()">Vrati se na početak</button>
+  </div>
+
+  <!-- Ako na treće pitanje klikne Ne -->
+  <div id="happyNo" class="page">
+    <h1>Koga ti zezaš?</h1>
+    <button class="back-btn" onclick="restart()">Vrati se na početak</button>
+  </div>
+
+  <!-- Ako na prvo pitanje klikne tužni smajli odmah -->
+  <div id="sadFirst" class="page">
+    <h1>
+      Oww moja beba je tužna.. Žao mi je srećo što se tako osećaš. Hajde da popričamo o tome?
+      Ako se osećaš kao da nisi spreman još uvek o tome da pričaš i to je potpuno uredu, ja ću biti tu da sačekam kad budeš bio spreman.
+      Mnogo te volim Dušane i ništa na svetu neće moći da promeni to. Zapamti moje reči ljubavi!!!
+    </h1>
+    <button class="back-btn" onclick="restart()">Vrati se na početak</button>
+  </div>
+
+  <script>
+    let firstAnswerHappy = false;
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    // Prvo pitanje
+    function q1Happy() {
+      firstAnswerHappy = true;
+      showPage('q2');
+    }
+
+    function q1Sad() {
+      firstAnswerHappy = false;
+      showPage('sadFirst');
+    }
+    // Drugo pitanje (nakon srećnog)
+    function q2Happy() {
+      showPage('q3');
+    }
+
+    function q2Sad() {
+      showPage('sadAfterHappy');
+    }
+    // Treće pitanje (Da/Ne)
+    function q3Yes() {
+      showPage('happyYes');
+    }
+
+    function q3No() {
+      showPage('happyNo');
+    }
+    // Restart animacije
+    function restart() {
+      showPage('q1');
+    }
+  </script>
+
+</body>
+
+</html>
